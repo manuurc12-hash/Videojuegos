@@ -27,6 +27,15 @@ doc = SimpleDocTemplate(
 story = [
     Paragraph("Evaluación: tablero publicado con API propia", title),
     Spacer(1, 0.4 * cm),
+    Paragraph(
+        "<b>App publicada:</b> https://tablero-api-videojuegos-dxispem3jdfpxb7n9mxq95.streamlit.app/",
+        styles["Normal"],
+    ),
+    Paragraph(
+        "<b>Repositorio público:</b> https://github.com/manuurc12-hash/tablero-api-videojuegos",
+        styles["Normal"],
+    ),
+    Spacer(1, 0.3 * cm),
     Paragraph("<b>Nombre del estudiante:</b> ______________________________", styles["Normal"]),
     Paragraph("<b>Grupo:</b> __________________", styles["Normal"]),
     Spacer(1, 0.3 * cm),

@@ -3,6 +3,10 @@
 Este proyecto usa Streamlit y RAWG API. El entregable cuenta con controles laterales,
 indicadores, cuatro gráficas y manejo de errores.
 
+**App publicada:** https://tablero-api-videojuegos-dxispem3jdfpxb7n9mxq95.streamlit.app/
+
+**Repositorio público:** https://github.com/manuurc12-hash/tablero-api-videojuegos
+
 ## Configuración local
 
 1. Crea una clave gratuita en RAWG.
