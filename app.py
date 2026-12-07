@@ -1,4 +1,3 @@
-import altair as alt
 import pandas as pd
 import requests
 import streamlit as st
@@ -169,16 +168,14 @@ with c1:
     )
     dominant_range = rating_bins.value_counts().idxmax()
     rating_title = f"La valoración se concentra entre {dominant_range.left:.0f} y {dominant_range.right:.0f} puntos"
-    rating_hist = (
-        alt.Chart(filtered)
-        .mark_bar(color=PAL["blue"])
-        .encode(
-            x=alt.X("valoracion:Q", bin=alt.Bin(maxbins=20), title="Valoración (0–5)"),
-            y=alt.Y("count():Q", title="Número de juegos"),
-            tooltip=[alt.Tooltip("count():Q", title="Juegos")],
-        )
-    )
-    st.altair_chart(rating_hist.properties(title=rating_title), use_container_width=True)
+    rating_distribution = rating_bins.value_counts().sort_index()
+    rating_distribution.index = [
+        f"{interval.left:.0f}-{interval.right:.0f}" for interval in rating_distribution.index
+    ]
+    rating_distribution.name = "Número de juegos"
+    st.subheader(rating_title)
+    st.bar_chart(rating_distribution, horizontal=False, use_container_width=True)
+    st.caption("Eje X: intervalo de valoración (0–5) · Eje Y: número de juegos")
 
 with c2:
     genre_summary = (
@@ -187,26 +184,14 @@ with c2:
         .sort_values("valoracion_media", ascending=False)
         .head(12)
     )
-    genre_chart = (
-        alt.Chart(genre_summary)
-        .mark_bar(color=PAL["blue"])
-        .encode(
-            x=alt.X("valoracion_media:Q", title="Valoración promedio (0–5)", scale=alt.Scale(domain=[0, 5])),
-            y=alt.Y("genero:N", sort="-x", title="Género"),
-            tooltip=[
-                alt.Tooltip("genero:N", title="Género"),
-                alt.Tooltip("valoracion_media:Q", format=".2f", title="Valoración"),
-                alt.Tooltip("juegos:Q", title="Juegos"),
-            ],
-        )
-    )
     genre_leader = genre_summary.iloc[0]
-    st.altair_chart(
-        genre_chart.properties(
-            title=f"{genre_leader['genero']} lidera con {genre_leader['valoracion_media']:.2f} puntos"
-        ),
-        use_container_width=True,
+    genre_plot = genre_summary.set_index("genero")[["valoracion_media"]]
+    genre_plot.columns = ["Valoración promedio (0–5)"]
+    st.subheader(
+        f"{genre_leader['genero']} lidera con {genre_leader['valoracion_media']:.2f} puntos"
     )
+    st.bar_chart(genre_plot, use_container_width=True, horizontal=True)
+    st.caption("Eje X: valoración promedio (0–5) · Eje Y: género")
 
 c3, c4 = st.columns(2)
 
@@ -218,24 +203,20 @@ with c3:
         relation_text = "Los votos altos se asocian con valoraciones menores"
     else:
         relation_text = "No hay una relación clara entre votos y valoración"
-    scatter_chart = (
-        alt.Chart(filtered)
-        .mark_circle(size=55, opacity=0.65, color=PAL["light_blue"])
-        .encode(
-            x=alt.X("votos:Q", title="Número de votos"),
-            y=alt.Y("valoracion:Q", title="Valoración (0–5)", scale=alt.Scale(domain=[0, 5])),
-            tooltip=[
-                alt.Tooltip("titulo:N", title="Juego"),
-                alt.Tooltip("genero:N", title="Género"),
-                alt.Tooltip("valoracion:Q", format=".2f"),
-                alt.Tooltip("votos:Q", format=","),
-            ],
-        )
+    scatter_plot = filtered.rename(
+        columns={
+            "votos": "Número de votos",
+            "valoracion": "Valoración (0-5)",
+        }
     )
-    st.altair_chart(
-        scatter_chart.properties(title=relation_text),
+    st.subheader(relation_text)
+    st.scatter_chart(
+        scatter_plot,
+        x="Número de votos",
+        y="Valoración (0-5)",
         use_container_width=True,
     )
+    st.caption("Eje X: número de votos · Eje Y: valoración (0–5)")
 
 with c4:
     trend = (
@@ -245,27 +226,15 @@ with c4:
     )
     trend["mes"] = pd.to_datetime(trend["mes"])
     trend = trend.sort_values("mes")
-    trend_chart = (
-        alt.Chart(trend)
-        .mark_line(point=True, color=PAL["green"])
-        .encode(
-            x=alt.X("mes:T", title="Mes de lanzamiento"),
-            y=alt.Y("valoracion_media:Q", title="Valoración promedio (0–5)", scale=alt.Scale(domain=[0, 5])),
-            tooltip=[
-                alt.Tooltip("mes:T", format="%Y-%m", title="Mes"),
-                alt.Tooltip("valoracion_media:Q", format=".2f", title="Valoración"),
-                alt.Tooltip("juegos:Q", title="Juegos"),
-            ],
-        )
-    )
     if len(trend) >= 2:
         change = trend.iloc[-1]["valoracion_media"] - trend.iloc[0]["valoracion_media"]
         trend_text = "subió" if change > 0.05 else "bajó" if change < -0.05 else "se mantuvo estable"
     else:
         trend_text = "no permite comparar varios meses"
-    st.altair_chart(
-        trend_chart.properties(
-            title=f"La valoración promedio {trend_text} del primer al último mes observado"
-        ),
-        use_container_width=True,
+    trend_plot = trend.set_index("mes")[["valoracion_media"]]
+    trend_plot.columns = ["Valoración promedio (0-5)"]
+    st.subheader(
+        f"La valoración promedio {trend_text} del primer al último mes observado"
     )
+    st.line_chart(trend_plot, use_container_width=True)
+    st.caption("Eje X: mes de lanzamiento · Eje Y: valoración promedio (0–5)")
