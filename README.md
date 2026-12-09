@@ -24,7 +24,8 @@ No subas `.streamlit/secrets.toml` al repositorio.
 ## Publicación
 
 Sube a un repositorio público `app.py`, `requirements.txt`, `.gitignore`,
-`.streamlit/secrets.toml.ejemplo` y el reporte PDF. En Streamlit Cloud agrega:
+`.streamlit/secrets.toml.ejemplo`, la captura del tablero y el reporte ODT.
+En Streamlit Cloud agrega:
 
 ```toml
 mi_token = "TU_CLAVE"
