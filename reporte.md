@@ -2,9 +2,9 @@
 
 ## Portada
 
-**Nombre del estudiante:** ______________________________
+**Nombre del estudiante:** Cesar Manuel Rangel Cardenas
 
-**Grupo:** __________________
+**Grupo:** IDIA221
 
 **API utilizada:** RAWG API
 
@@ -13,7 +13,7 @@ valoración, número de votos, fecha de lanzamiento y género.
 
 ## Captura del tablero completo
 
-![Captura del tablero](captura-tablero.png)
+![Captura completa del tablero](captura-tablero-completa.png)
 
 ## Lectura de las gráficas
 
@@ -26,6 +26,8 @@ valoración entre 4 y 5 puntos; no hay juegos en los intervalos inferiores de
 0 a 4. Esto hace que el conjunto parezca bastante positivo y que no se aprecien
 casos con calificaciones bajas en la selección actual.
 
+![Distribución de valoraciones](captura-distribucion.png)
+
 ### 2. Comparación por género
 
 **Pregunta:** ¿Qué género tiene mejor valoración promedio y cómo se compara con los demás?
@@ -34,6 +36,8 @@ Arcade es el género mejor ubicado, con una valoración promedio de 4.61 puntos.
 Casual sigue muy de cerca con 4.58, mientras que Simulation, Fighting y Card
 quedan alrededor de 4.57. Aunque Arcade aparece primero, las diferencias entre
 géneros son pequeñas y ninguno muestra una ventaja muy marcada.
+
+![Comparación por género](captura-genero.png)
 
 ### 3. Relación entre votos y valoración
 
@@ -44,6 +48,8 @@ su valoración. Los puntos están bastante dispersos y no siguen una dirección
 continua hacia arriba o hacia abajo. Por eso, que un juego tenga muchos votos
 no parece significar necesariamente que tenga una mejor calificación.
 
+![Relación entre votos y valoración](captura-votos-valoracion.png)
+
 ### 4. Evolución mensual
 
 **Pregunta:** ¿Cómo cambió la valoración promedio de los juegos con el tiempo?
@@ -52,6 +58,8 @@ Al comparar el primer y el último mes que aparecen en la gráfica, la valoraci�
 promedio pasó de 4.57 en diciembre de 1989 a 4.76 en noviembre de 2026. Aunque
 la línea sube y baja durante distintos periodos, el resultado final es más alto
 que el inicial con una diferencia de 0.19 puntos.
+
+![Evolución mensual](captura-evolucion.png)
 
 ## Dificultad principal
 
