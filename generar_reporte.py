@@ -52,56 +52,50 @@ story = [
         styles["Normal"],
     ),
     Spacer(1, 0.3 * cm),
-    Paragraph(
-        "[CAPTURA DEL TABLERO COMPLETO]",
-        ParagraphStyle(
-            "Placeholder",
-            parent=styles["Normal"],
-            alignment=TA_CENTER,
-            textColor="#7A7A7A",
-            borderWidth=1,
-            borderColor="#B9C3D1",
-            borderPadding=70,
-        ),
-    ),
+    Image("captura-tablero.png", width=16 * cm, height=9 * cm),
     PageBreak(),
     Paragraph("Lectura e interpretación de las gráficas", styles["Heading1"]),
     Paragraph("1. Distribución de valoraciones", styles["Heading2"]),
     Paragraph("<b>Pregunta:</b> ¿Cómo se reparten los valores y existen casos extremos?", styles["Normal"]),
     Paragraph(
-        "Escribe aquí dos o tres renglones con los resultados reales observados.",
-        styles["Italic"],
+        "Los 288 juegos visibles se concentran en el intervalo de 4 a 5 puntos. "
+        "No aparecen juegos en los intervalos inferiores de 0 a 4, por lo que "
+        "no se observan casos extremos bajos en esta selección.",
+        styles["Normal"],
     ),
     Spacer(1, 0.35 * cm),
     Paragraph("2. Comparación por género", styles["Heading2"]),
     Paragraph("<b>Pregunta:</b> ¿Qué género tiene mejor valoración promedio?", styles["Normal"]),
     Paragraph(
-        "Indica qué género lidera, qué diferencias se observan y qué interpretación "
-        "puede hacerse con los datos visibles.",
-        styles["Italic"],
+        "Arcade lidera con 4.61 puntos, seguido por Casual con 4.58 y Simulation "
+        "con 4.579. Las diferencias son pequeñas y los géneros visibles mantienen "
+        "valoraciones superiores a 4.52.",
+        styles["Normal"],
     ),
     Spacer(1, 0.35 * cm),
     Paragraph("3. Relación entre votos y valoración", styles["Heading2"]),
     Paragraph("<b>Pregunta:</b> ¿Estas dos variables se mueven juntas?", styles["Normal"]),
     Paragraph(
-        "Describe la dirección de la relación, su intensidad visual y posibles casos "
-        "atípicos.",
-        styles["Italic"],
+        "No hay una relación clara entre votos y valoración: los puntos aparecen "
+        "dispersos y no forman una tendencia consistente. Tener muchos votos no "
+        "parece garantizar una valoración más alta.",
+        styles["Normal"],
     ),
     Spacer(1, 0.35 * cm),
     Paragraph("4. Evolución mensual", styles["Heading2"]),
     Paragraph("<b>Pregunta:</b> ¿Cómo cambió la valoración con el tiempo?", styles["Normal"]),
     Paragraph(
-        "Comenta los cambios observados entre los primeros y últimos meses, así como "
-        "picos o descensos relevantes.",
-        styles["Italic"],
+        "La valoración promedio subió de 4.57 en diciembre de 1989 a 4.76 en "
+        "noviembre de 2026, una variación positiva de 0.19 puntos. La serie presenta "
+        "fluctuaciones mensuales, pero el cambio neto entre los extremos es ascendente.",
+        styles["Normal"],
     ),
     PageBreak(),
     Paragraph("Dificultad principal", styles["Heading1"]),
     Paragraph(
-        "Cierra con un párrafo sobre qué fue lo más difícil: obtención y protección "
-        "del token, limpieza de los datos, configuración de los controles, publicación "
-        "o interpretación de las gráficas.",
+        "La parte más difícil fue proteger la clave RAWG y configurar el secreto "
+        "en Streamlit Cloud sin exponerla en el código público. También fue necesario "
+        "limpiar los datos y adaptar las gráficas a una versión compatible con Python 3.14.",
         styles["Normal"],
     ),
 ]
